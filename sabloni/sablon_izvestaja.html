@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forenzički izveštaj metapodataka slika</title>
+    <link rel="stylesheet" href="{{ css_putanja }}">
+</head>
+<body>
+<header>
+    <div class="header-unutrasnji">
+        <h1>Alat za forenzičku analizu metapodataka slika</h1>
+        <p>Automatski izveštaj osnovne digitalne forenzike slika</p>
+    </div>
+</header>
+
+<main>
+    <section class="kartica">
+        <h2>Podaci o analizi</h2>
+        <p><strong>Analizirana putanja:</strong> <span class="tekst-dug">{{ ulazna_putanja }}</span></p>
+        <p><strong>Vreme analize:</strong> {{ sistem.vreme_analize }}</p>
+        <p><strong>Računar:</strong> {{ sistem.naziv_racunara }}</p>
+        <p><strong>Operativni sistem:</strong> {{ sistem.operativni_sistem }}</p>
+        <p><strong>Python verzija:</strong> {{ sistem.python_verzija }}</p>
+    </section>
+
+    <section class="sazetak">
+        <div class="statistika">
+            <div class="broj">{{ ukupan_broj }}</div>
+            <div>Analiziranih slika</div>
+        </div>
+
+        <div class="statistika">
+            <div class="broj">{{ broj_sa_exif }}</div>
+            <div>Slike sa EXIF metapodacima</div>
+        </div>
+
+        <div class="statistika">
+            <div class="broj">{{ broj_sa_gps }}</div>
+            <div>Slike sa GPS koordinatama</div>
+        </div>
+
+        <div class="statistika">
+            <div class="broj">{{ broj_sa_softverom }}</div>
+            <div>Slike sa Software poljem</div>
+        </div>
+    </section>
+
+    <h2>Pregled rezultata</h2>
+
+    <div class="tabela-okvir">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Fajl</th>
+                    <th>Format</th>
+                    <th>Veličina</th>
+                    <th>Rezolucija</th>
+                    <th>EXIF</th>
+                    <th>GPS</th>
+                    <th>Rizik</th>
+                    <th>Mapa</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% if nalazi %}
+                    {% for nalaz in nalazi %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td class="tekst-dug">{{ nalaz.naziv_fajla }}</td>
+                        <td>{{ nalaz.format_slike }}</td>
+                        <td>{{ nalaz.velicina_citljivo }}</td>
+                        <td>{{ nalaz.rezolucija }}</td>
+                        <td>{{ nalaz.exif_pronadjen }}</td>
+                        <td>{{ nalaz.gps_pronadjen }}</td>
+                        <td>
+                            <span class="oznaka {{ nalaz.klasa_rizika }}">
+                                {{ nalaz.nivo_rizika }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if nalaz.mapa_url %}
+                                <a href="{{ nalaz.mapa_url }}" target="_blank">Otvori mapu</a>
+                            {% else %}
+                                Nema
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="9">Nema pronađenih slika za analizu.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Detaljna analiza</h2>
+
+    {% if nalazi %}
+        {% for nalaz in nalazi %}
+        <section class="kartica detaljna-kartica">
+            <div class="naslov-kartice">
+                <h2>{{ loop.index }}. {{ nalaz.naziv_fajla }}</h2>
+                <span class="oznaka {{ nalaz.klasa_rizika }}">
+                    {{ nalaz.nivo_rizika }}
+                </span>
+            </div>
+
+            <div class="mreza">
+                <div class="polje polje-siroko">
+                    <div class="labela">Putanja fajla</div>
+                    <div class="vrednost vrednost-duga">{{ nalaz.putanja_fajla }}</div>
+                </div>
+
+                <div class="polje">
+                    <div class="labela">SHA-256 hash vrednost</div>
+                    <code>{{ nalaz.sha256 }}</code>
+                </div>
+
+                <div class="polje">
+                    <div class="labela">MD5 hash vrednost</div>
+                    <code>{{ nalaz.md5 }}</code>
+                </div>
+
+                <div class="polje">
+                    <div class="labela">Vreme kreiranja fajla</div>
+                    <div class="vrednost">{{ nalaz.vreme_kreiranja }}</div>
+                </div>
+
+                <div class="polje">
+                    <div class="labela">Vreme poslednje izmene fajla</div>
+                    <div class="vrednost">{{ nalaz.vreme_izmene }}</div>
+                </div>
+
+                <div class="polje">
+                    <div class="labela">Vreme poslednjeg pristupa</div>
+                    <div class="vrednost">{{ nalaz.vreme_pristupa }}</div>
+                </div>
+
+                <div class="polje">
+                    <div class="labela">Uređaj</div>
+                    <div class="vrednost">{{ nalaz.uredjaj }}</div>
+                </div>
+
+                <div class="polje">
+                    <div class="labela">Softver</div>
+                    <div class="vrednost">{{ nalaz.softver }}</div>
+                </div>
+
+                <div class="polje">
+                    <div class="labela">Datum nastanka slike prema EXIF-u</div>
+                    <div class="vrednost">{{ nalaz.datum_originala }}</div>
+                </div>
+
+                <div class="polje">
+                    <div class="labela">GPS podaci</div>
+                    <div class="vrednost">
+                        {{ nalaz.gps_prikaz }}
+
+                        {% if nalaz.mapa_url %}
+                            <br>
+                            <a href="{{ nalaz.mapa_url }}" target="_blank">
+                                Prikaži lokaciju na mapi
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <h3>Forenzičke napomene</h3>
+
+            <ul class="napomene">
+                {% for napomena in nalaz.napomene %}
+                    <li>{{ napomena }}</li>
+                {% endfor %}
+            </ul>
+
+            <h3>Važni EXIF metapodaci</h3>
+            <pre>{{ nalaz.metapodaci_json }}</pre>
+        </section>
+        {% endfor %}
+    {% else %}
+        <section class="kartica">
+            <p>Nema detalja za prikaz.</p>
+        </section>
+    {% endif %}
+</main>
+
+<footer>
+    Izveštaj je generisan automatski. Rezultati služe za studentsku demonstraciju postupka digitalne forenzike.
+</footer>
+</body>
+</html>

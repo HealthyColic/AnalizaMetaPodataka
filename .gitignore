@@ -1,0 +1,24 @@
+# Virtuelno okruženje
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Generisani izveštaji
+izvestaji/*.html
+izvestaji/*.json
+
+# Privatne/test slike
+primer_slike/*
+
+# Dozvoli da folderi ostanu u projektu
+!primer_slike/.gitkeep
+!izvestaji/.gitkeep
+
+# Sistem / editor fajlovi
+.DS_Store
+Thumbs.db
+*.swp

@@ -1,0 +1,264 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f3f6fa;
+    color: #1f2937;
+    line-height: 1.5;
+}
+
+header {
+    background: linear-gradient(135deg, #111827, #1f2937);
+    color: white;
+    padding: 32px 40px;
+}
+
+.header-unutrasnji {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+header h1 {
+    margin: 0 0 8px;
+    font-size: 30px;
+}
+
+header p {
+    margin: 0;
+    color: #d1d5db;
+}
+
+main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px 24px;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+.kartica {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+}
+
+.sazetak {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.statistika {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    border-left: 5px solid #2563eb;
+}
+
+.statistika .broj {
+    font-size: 32px;
+    font-weight: bold;
+    color: #111827;
+    margin-bottom: 4px;
+}
+
+.statistika div:last-child {
+    color: #4b5563;
+    font-size: 14px;
+}
+
+.tabela-okvir {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    margin-bottom: 28px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 860px;
+}
+
+th,
+td {
+    padding: 13px 14px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+    font-size: 14px;
+    vertical-align: top;
+}
+
+th {
+    background: #eaf0f7;
+    color: #111827;
+    font-weight: bold;
+}
+
+tr:hover td {
+    background: #f9fafb;
+}
+
+.tekst-dug {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.oznaka {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-weight: bold;
+    color: white;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.rizik-visok {
+    background: #dc2626;
+}
+
+.rizik-srednji {
+    background: #d97706;
+}
+
+.rizik-nizak {
+    background: #16a34a;
+}
+
+.detaljna-kartica {
+    border-top: 4px solid #2563eb;
+}
+
+.naslov-kartice {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.naslov-kartice h2 {
+    margin: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.mreza {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    align-items: start;
+}
+
+.polje {
+    min-width: 0;
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 12px;
+    overflow: hidden;
+}
+
+.polje-siroko {
+    grid-column: 1 / -1;
+}
+
+.labela {
+    font-size: 13px;
+    font-weight: bold;
+    color: #374151;
+    margin-bottom: 6px;
+}
+
+.vrednost {
+    font-size: 14px;
+    color: #111827;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.vrednost-duga {
+    font-family: Consolas, Monaco, monospace;
+    font-size: 13px;
+}
+
+code,
+pre {
+    background: #eef2f7;
+    border-radius: 8px;
+    padding: 9px;
+    display: block;
+    max-width: 100%;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    overflow-x: auto;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 13px;
+}
+
+pre {
+    margin-top: 8px;
+}
+
+.napomene {
+    padding-left: 22px;
+}
+
+.napomene li {
+    margin-bottom: 5px;
+}
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+footer {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 8px 24px 28px;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 24px 20px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    main {
+        padding: 20px 14px;
+    }
+
+    .naslov-kartice {
+        flex-direction: column;
+    }
+
+    .mreza {
+        grid-template-columns: 1fr;
+    }
+}
