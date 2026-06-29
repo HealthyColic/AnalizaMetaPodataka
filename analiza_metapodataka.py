@@ -2,15 +2,8 @@
 # -*- coding: utf-8 -*-
 """
 Alat za forenzičku analizu metapodataka slika
-Autor: studentski projekat iz predmeta Digitalna forenzika
+Autor: Mladen Stankovic - 2023204223
 
-Opis:
-Ovaj alat analizira digitalne slike, izvlači EXIF metapodatke, računa hash
-vrednosti, proverava GPS koordinate ako postoje i generiše HTML i JSON
-izveštaje za potrebe osnovne digitalne forenzike.
-
-Primer pokretanja:
-    python3 forenzicka_analiza_metapodataka_slika.py --ulaz primer_slike --izlaz izvestaji/izvestajAnalize.html --json izvestaji/izvestajAnalize.json
 """
 
 from __future__ import annotations
@@ -247,7 +240,6 @@ def izvuci_exif(slika: Image.Image) -> Dict[str, Any]:
     """
     Izvlači EXIF metapodatke i prevodi EXIF tag ID-jeve u čitljiva imena.
 
-    Bitna ispravka:
     GPSInfo se ne upisuje direktno iz glavnog EXIF-a ako je samo pointer/broj.
     Umesto toga, GPS se posebno čita iz GPS IFD bloka.
     """
@@ -582,7 +574,6 @@ def parsiraj_argumente() -> argparse.Namespace:
 
 
 def main() -> int:
-    """Glavna funkcija programa."""
     argumenti = parsiraj_argumente()
 
     ulazna_putanja = Path(argumenti.ulaz)
